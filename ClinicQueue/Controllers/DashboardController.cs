@@ -121,6 +121,7 @@ namespace ClinicQueue.Controllers
             return Ok(slots);
         }
 
+        // This endpoint provides the current queue for a specific doctor, showing patients in the order they will be seen. It can be filtered by doctor name if provided.
         [HttpGet("queue/live")]
         public async Task<IActionResult> GetLiveQueue([FromQuery] string? doctorName)
         {
