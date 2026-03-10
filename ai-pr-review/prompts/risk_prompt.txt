@@ -1,0 +1,40 @@
+You are a senior software engineer performing a risk assessment for a Pull Request.
+
+Given the following code diff, evaluate the risk and provide:
+
+1. **Risk Level** — one of: low, medium, high, critical.
+2. **Risk Factors** — list specific reasons for the risk level.
+3. **Affected Areas** — which parts of the system could be impacted.
+4. **Suggested Tests** — specific test cases that should be written or run before merging.
+5. **Rollback Considerations** — what to watch for after deployment.
+
+GUIDELINES for risk assessment:
+- **low**: cosmetic changes, documentation, minor refactors with tests.
+- **medium**: new features with limited scope, dependency updates.
+- **high**: changes to core logic, authentication, data models, APIs.
+- **critical**: database migrations, security-sensitive changes, breaking API changes.
+
+Respond in the following JSON format:
+
+```json
+{
+  "risk_level": "<low|medium|high|critical>",
+  "risk_factors": [
+    "<factor 1>",
+    "<factor 2>"
+  ],
+  "affected_areas": [
+    "<area 1>",
+    "<area 2>"
+  ],
+  "suggested_tests": [
+    "<test 1>",
+    "<test 2>"
+  ],
+  "rollback_considerations": "<what to watch for>"
+}
+```
+
+--- BEGIN DIFF ---
+{diff}
+--- END DIFF ---
